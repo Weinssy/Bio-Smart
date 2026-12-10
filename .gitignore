@@ -29,3 +29,8 @@ dist-ssr
 .playwright-mcp/
 playwright-report/
 test-results/
+
+# Local tooling
+snapgent-extension/
+scratch/
+GEMINI.md

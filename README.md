@@ -1,15 +1,70 @@
 # Bio Smart
 
-Aplikasi pembelajaran biologi SMA tanpa akun. Seluruh materi, diagram, kuis, laboratorium virtual, dan atlas anatomi dapat langsung digunakan tanpa login atau konfigurasi Supabase. Rute lama `/#/login` diarahkan ke beranda.
+Aplikasi web pembelajaran biologi SMA yang dapat langsung digunakan tanpa akun.
+
+**Demo:** https://weinssy.github.io/Bio-Smart/
+
+## Fitur
+
+- **Katalog materi** dengan halaman detail per modul dan diagram interaktif.
+- **Kuis** untuk menguji pemahaman. Hasilnya hanya tersimpan selama sesi halaman.
+- **Laboratorium virtual** untuk simulasi praktikum.
+- **Atlas anatomi 3D** (memerlukan internet).
+- **PWA:** materi, diagram, kuis, dan simulasi dapat digunakan offline setelah cache aplikasi tersimpan. Font judul dan ikon dari Google Fonts memerlukan koneksi pada kunjungan pertama.
+
+## Teknologi
+
+React 19, Vite, React Router, Tailwind CSS, Three.js, dan vite-plugin-pwa. Pengujian memakai Node.js test runner dan Playwright.
 
 ## Menjalankan
 
-Gunakan Node.js 22.12+ atau 24+. Jalankan `npm ci` lalu `npm run dev`. Untuk produksi gunakan `npm run build`; pemeriksaan kode memakai `npm run lint` dan `npm test`.
+Gunakan Node.js 22.12+ atau 24+.
 
-Konten tersimpan di `src/data`, diagram di `public/images`, dan atlas di `public/human-atlas`. Arah visual mengikuti `DESIGN.md`. Hasil kuis masih berada di sesi halaman dan belum disimpan lintas sesi.
+```bash
+git clone https://github.com/Weinssy/Bio-Smart.git
+cd Bio-Smart
+npm ci
+npm run dev
+```
 
-Materi, diagram, kuis, dan simulasi dapat digunakan offline setelah service worker produksi selesai menyimpan cache aplikasi. Atlas anatomi 3D memerlukan internet; data modelnya tidak diunduh sebagai bagian dari cache awal. Saat perangkat offline, halaman atlas menyediakan penjelasan, tombol coba lagi, dan tautan kembali ke materi. Font antarmuka Geist disimpan lokal; font judul dan ikon dari Google Fonts tetap memerlukan koneksi pada kunjungan pertama.
+| Perintah | Kegunaan |
+| --- | --- |
+| `npm run dev` | Server pengembangan |
+| `npm run build` | Build produksi |
+| `npm run preview` | Pratinjau hasil build |
+| `npm run lint` | Pemeriksaan kode |
+| `npm test` | Tes unit |
+| `npm run test:browser` | Tes browser (jalankan `npx playwright install chromium` sekali) |
 
-Tes regresi browser: jalankan `npx playwright install chromium` sekali, kemudian `npm run test:browser`. Tes membangun aplikasi produksi dan menjalankan preview sendiri untuk memeriksa service worker. Jika menggunakan Chromium yang sudah tersedia, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` ke path executable browser tersebut.
+Jika memakai Chromium yang sudah terpasang, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` ke path executable-nya.
 
-GitHub Actions menerbitkan build ke GitHub Pages setiap push ke main. Deployment tidak memerlukan kredensial akun atau Supabase. Berkas `.env` lokal tidak digunakan oleh alur belajar dan tidak diunggah.
+## Struktur folder
+
+```text
+src/
+  components/   Komponen antarmuka
+  pages/        Halaman aplikasi
+  routes/       Definisi rute
+  data/         Materi dan soal kuis
+  styles/       Gaya per halaman
+public/
+  images/       Diagram edukasi
+  human-atlas/  Penampil dan model anatomi 3D
+tests/          Tes unit
+e2e/            Tes browser
+```
+
+Arah visual mengikuti [DESIGN.md](DESIGN.md).
+
+## Deployment
+
+GitHub Actions menerbitkan build ke GitHub Pages setiap push ke `main`. Tidak diperlukan kredensial akun.
+
+## Atribusi
+
+- Data anatomi: [BodyParts3D, CC BY 4.0](public/human-atlas/ATTRIBUTION.md)
+- Diagram dan aset visual: [rincian lisensi](public/images/ATTRIBUTION.md)
+
+## Pengembang
+
+Rifa Zam Zami ([@Weinssy](https://github.com/Weinssy))
